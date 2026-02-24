@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winsie — App Design Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ───────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Warm naturals */
+  --cream: #F8F5F0;
+  --cream-dark: #EDE8E0;
+  --white: #FFFFFF;
+  --charcoal: #2C2825;
+  --charcoal-light: #4A4540;
+  --stone: #7A7067;
+  --stone-light: #B8B0A5;
+  --border: #E8E3DC;
+
+  /* Accent: Sage green */
+  --sage: #5B8A5E;
+  --sage-dark: #4A7350;
+  --sage-light: #E8F0E9;
+  --sage-pale: #F2F7F3;
+
+  /* Warm: Terracotta */
+  --terra: #C67B5C;
+  --terra-light: #FCEEE8;
+
+  /* Alert: Coral */
+  --coral: #D4716A;
+  --coral-light: #FCE8E6;
+
+  /* Success */
+  --success: #5B8A5E;
+  --success-light: #E8F0E9;
+
+  /* Presentation */
+  --presentation-bg: #111110;
+
+  /* Fonts */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+
+  /* iPhone 15 dimensions */
+  --phone-w: 393px;
+  --phone-h: 852px;
+  --phone-radius: 52px;
+  --screen-radius: 44px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--presentation-bg);
+  color: #ccc;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Presentation Layout ────────────────────── */
+.presentation {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 60px 40px 80px;
+}
+
+.presentation-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.presentation-header h1 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  color: #F8F5F0;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 40;
+  margin-bottom: 8px;
+}
+
+.presentation-header p {
+  font-size: 16px;
+  color: var(--stone);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.row-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 28px;
+  padding-left: 8px;
+}
+
+.screen-row {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  margin-bottom: 64px;
+  flex-wrap: wrap;
+}
+
+.screen-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.screen-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--stone-light);
+  letter-spacing: 0.02em;
+}
+
+.screen-sublabel {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--stone);
+  margin-top: 4px;
+}
+
+/* ─── iPhone Frame ───────────────────────────── */
+.iphone {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  background: #1C1C1E;
+  border-radius: var(--phone-radius);
+  padding: 4px;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 30px 80px rgba(0,0,0,0.5),
+    0 10px 30px rgba(0,0,0,0.3);
+}
+
+.iphone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  position: relative;
+  background: var(--cream);
+}
+
+/* Status bar */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px 0;
+  height: 54px;
+  position: relative;
+  z-index: 10;
+}
+
+.status-time {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.status-time.light { color: var(--white); }
+
+.dynamic-island {
+  width: 120px;
+  height: 34px;
+  background: #000;
+  border-radius: 20px;
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-icons svg { width: 16px; height: 16px; }
+.status-icons.light svg path { fill: var(--white); }
+
+/* Home indicator */
+.home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  background: var(--charcoal);
+  border-radius: 3px;
+  opacity: 0.2;
+  z-index: 10;
+}
+
+.home-indicator.light { background: var(--white); opacity: 0.3; }
+
+/* ─── App Screen Base ────────────────────────── */
+.app-content {
+  padding: 0 20px 100px;
+  height: calc(100% - 54px);
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.app-content::-webkit-scrollbar { display: none; }
+
+/* Tab bar */
+.tab-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 83px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 10px 12px 0;
+  z-index: 10;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--stone);
+  letter-spacing: 0.01em;
+}
+
+.tab-item.active { color: var(--sage); }
+
+.tab-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Components ─────────────────────────────── */
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+}
+
+.card-elevated {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 12px rgba(44,40,37,0.06);
+}
+
+/* Buttons */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--sage);
+  color: var(--white);
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--sage);
+  border: 1.5px solid var(--sage);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-coral { background: var(--coral-light); color: var(--coral); }
+.badge-sage { background: var(--sage-light); color: var(--sage); }
+.badge-terra { background: var(--terra-light); color: var(--terra); }
+
+/* Section headers */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal);
+  letter-spacing: -0.01em;
+}
+
+.section-action {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+/* Heading styles */
+.heading-large {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 36;
+}
+
+.heading-medium {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 28;
+}
+
+.body-text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--stone);
+  line-height: 1.5;
+}
+
+.body-small {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--stone);
+  line-height: 1.45;
+}
+
+/* ─── Screen 1: Welcome ──────────────────────── */
+.welcome-screen .iphone-screen {
+  background: linear-gradient(165deg, #F8F5F0 0%, #EDE8E0 100%);
+}
+
+.welcome-blobs {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.blob-1 {
+  width: 220px;
+  height: 200px;
+  background: radial-gradient(circle at 40% 40%, var(--sage-light) 0%, rgba(91,138,94,0.15) 70%);
+  top: 20px;
+  left: -30px;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+}
+
+.blob-2 {
+  width: 180px;
+  height: 170px;
+  background: radial-gradient(circle at 60% 40%, var(--terra-light) 0%, rgba(198,123,92,0.12) 70%);
+  top: 60px;
+  right: -20px;
+  border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+}
+
+.blob-3 {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(91,138,94,0.1) 0%, rgba(91,138,94,0.03) 70%);
+  top: 140px;
+  left: 120px;
+  border-radius: 50% 50% 45% 55% / 55% 50% 50% 45%;
+}
+
+.welcome-wordmark {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--sage);
+  letter-spacing: 0.04em;
+  font-variation-settings: 'opsz' 20;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.welcome-content {
+  padding: 0 28px;
+  text-align: center;
+}
+
+.welcome-headline {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 360;
+  color: var(--charcoal);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 40;
+  margin-bottom: 16px;
+}
+
+.welcome-body {
+  font-size: 16px;
+  color: var(--stone);
+  line-height: 1.55;
+  margin-bottom: 40px;
+}
+
+.welcome-cta-area {
+  padding: 0 28px;
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  right: 0;
+}
+
+.welcome-signin {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.welcome-signin a {
+  color: var(--sage);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ─── Screen 2: Rule Setup ───────────────────── */
+.setup-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.setup-back {
+  font-size: 20px;
+  color: var(--charcoal);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.setup-step {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--stone);
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--sage);
+  border-radius: 2px;
+  width: 50%;
+}
+
+.setup-subtitle {
+  font-size: 14px;
+  color: var(--stone);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.rule-card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  padding: 18px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.rule-card.active {
+  border-color: var(--sage);
+  background: var(--sage-pale);
+}
+
+.rule-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rule-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.rule-icon.safety { background: var(--coral-light); }
+.rule-icon.respect { background: var(--terra-light); }
+.rule-icon.routines { background: var(--sage-light); }
+
+.rule-info { flex: 1; }
+
+.rule-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.rule-desc {
+  font-size: 13px;
+  color: var(--stone);
+}
+
+.rule-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rule-check.checked {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.rule-check.checked::after {
+  content: '✓';
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.consequence-box {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--cream);
+  border-radius: 12px;
+}
+
+.consequence-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.consequence-text {
+  font-size: 14px;
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+.setup-bottom {
+  position: absolute;
+  bottom: 100px;
+  left: 20px;
+  right: 20px;
+}
+
+/* ─── Screen 3: Daily Dashboard ──────────────── */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.dashboard-today {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 380;
+  color: var(--charcoal);
+  font-variation-settings: 'opsz' 32;
+}
+
+.dashboard-date {
+  font-size: 14px;
+  color: var(--stone);
+  margin-bottom: 16px;
+}
+
+.dashboard-gear {
+  width: 28px;
+  height: 28px;
+  color: var(--stone-light);
+}
+
+.sprint-banner {
+  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: white;
+  margin-bottom: 18px;
+}
+
+.sprint-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sprint-day {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.sprint-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sprint-progress {
+  height: 4px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 2px;
+}
+
+.sprint-progress-fill {
+  height: 100%;
+  width: 57%;
+  background: white;
+  border-radius: 2px;
+}
+
+.special-time-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.special-time-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.special-time-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.heart-icon { color: var(--coral); font-size: 16px; }
+
+.special-time-desc {
+  font-size: 13px;
+  color: var(--stone);
+  margin-bottom: 12px;
+}
+
+.special-time-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  border: none;
+  border-radius: 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.partner-activity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sage);
+  font-weight: 500;
+}
+
+.partner-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--terra-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--terra);
+  font-weight: 700;
+}
+
+/* Quick Scripts horizontal scroll */
+.scripts-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 18px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scripts-scroll::-webkit-scrollbar { display: none; }
+
+.script-chip {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--charcoal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.script-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.script-chip-dot.coral { background: var(--coral); }
+.script-chip-dot.terra { background: var(--terra); }
+.script-chip-dot.sage { background: var(--sage); }
+
+/* Incident log */
+.incident-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.incident-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--charcoal-light);
+}
+
+.incident-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.incident-summary {
+  font-size: 12px;
+  color: var(--sage);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.incident-summary .down { color: var(--sage); }
+
+/* Wins */
+.win-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.win-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--sage-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--sage);
+}
+
+.win-text {
+  font-size: 14px;
+  color: var(--charcoal);
+  line-height: 1.4;
+}
+
+.win-meta {
+  font-size: 12px;
+  color: var(--stone);
+  margin-top: 2px;
+}
+
+/* ─── Screen 4: Script Detail ────────────────── */
+.script-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sage);
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.script-situation {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 380;
+  color: var(--charcoal);
+  line-height: 1.15;
+  font-variation-settings: 'opsz' 28;
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.script-context {
+  font-size: 14px;
+  color: var(--stone);
+  line-height: 1.55;
+  margin-bottom: 24px;
+  padding: 14px;
+  background: var(--cream);
+  border-radius: 12px;
+}
+
+.script-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+
+.script-step {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-content { flex: 1; }
+
+.step-action {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.step-words {
+  display: block;
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--sage-pale);
+  border-left: 3px solid var(--sage);
+  border-radius: 0 10px 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.script-tip {
+  padding: 14px 16px;
+  background: var(--terra-light);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.tip-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tip-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--charcoal-light);
+  line-height: 1.45;
+}
+
+.consequence-banner {
+  padding: 14px 16px;
+  background: var(--cream);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.consequence-banner-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.consequence-banner-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.script-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.script-actions .btn-primary,
+.script-actions .btn-outline {
+  flex: 1;
+  width: auto;
+}
+
+/* ─── Screen 5: Routine Chart ────────────────── */
+.routine-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--sage-light);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.routine-target-icon {
+  font-size: 14px;
+}
+
+.routine-target-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+
+.routine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.routine-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--white);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+}
+
+.routine-item.done {
+  border-color: var(--sage-light);
+  background: var(--sage-pale);
+}
+
+.routine-item.current {
+  border-color: var(--sage);
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(91,138,94,0.12);
+}
+
+.routine-item.pending {
+  opacity: 0.55;
+}
+
+.routine-item-check {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.routine-item.done .routine-item-check {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.routine-item.done .routine-item-check::after {
+  content: '✓';
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.routine-item.current .routine-item-check {
+  border-color: var(--sage);
+  border-width: 2.5px;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91,138,94,0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(91,138,94,0); }
+}
+
+.routine-item-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.routine-item-info { flex: 1; }
+
+.routine-item-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.routine-item.done .routine-item-name {
+  color: var(--sage-dark);
+}
+
+.routine-item-detail {
+  font-size: 12px;
+  color: var(--stone);
+  margin-top: 1px;
+}
+
+.first-then-card {
+  background: var(--terra-light);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ft-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--terra);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ft-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal-light);
+}
+
+.ft-arrow {
+  font-size: 18px;
+  color: var(--terra);
+}
+
+.routine-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.routine-progress-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.routine-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.routine-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.routine-dot.hit { background: var(--sage); }
+.routine-dot.miss { background: var(--coral-light); }
+
+/* ─── Screen 6: Weekly Retro ─────────────────── */
+.retro-header {
+  margin-bottom: 4px;
+}
+
+.retro-date-range {
+  font-size: 13px;
+  color: var(--stone);
+  margin-bottom: 20px;
+}
+
+.retro-section {
+  margin-bottom: 22px;
+}
+
+.retro-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.breaking-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.breaking-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.breaking-icon {
+  font-size: 22px;
+}
+
+.breaking-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.breaking-count {
+  font-size: 12px;
+  color: var(--stone);
+  margin-top: 1px;
+}
+
+.breaking-trend {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.trend-up {
+  background: var(--coral-light);
+  color: var(--coral);
+}
+
+.trend-down {
+  background: var(--sage-light);
+  color: var(--sage);
+}
+
+/* Mini chart */
+.mini-chart {
+  height: 80px;
+  padding: 10px 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.chart-bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.chart-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+}
+
+.chart-bar.coral-bar { background: var(--coral); opacity: 0.7; }
+.chart-bar.sage-bar { background: var(--sage); opacity: 0.7; }
+
+.chart-label {
+  font-size: 9px;
+  color: var(--stone);
+  font-weight: 500;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--stone);
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+/* Trigger pills */
+.trigger-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.trigger-pill {
+  padding: 6px 14px;
+  background: var(--cream-dark);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--charcoal-light);
+}
+
+/* Experiment card */
+.experiment-card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1.5px dashed var(--sage);
+  padding: 16px;
+}
+
+.experiment-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.experiment-card-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--charcoal);
+  line-height: 1.45;
+}
+
+.dod-card {
+  background: var(--sage-pale);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.dod-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.dod-card-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  line-height: 1.4;
+}
+
+.retro-reviewed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  margin-bottom: 10px;
+}
+
+.reviewed-avatars {
+  display: flex;
+  gap: -4px;
+}
+
+.reviewed-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid var(--white);
+}
+
+.reviewed-avatar:nth-child(2) { margin-left: -6px; }
+
+.reviewed-avatar.a1 { background: var(--sage-light); color: var(--sage-dark); }
+.reviewed-avatar.a2 { background: var(--terra-light); color: var(--terra); }
+
+.reviewed-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+/* ─── Scale for presentation ─────────────────── */
+@media (max-width: 1400px) {
+  .screen-row { gap: 32px; }
+  .iphone { transform: scale(0.85); transform-origin: top center; }
+}
+
+@media (max-width: 1000px) {
+  .iphone { transform: scale(0.7); transform-origin: top center; }
+  .screen-row { gap: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="presentation">
+  <div class="presentation-header">
+    <h1>Winsie</h1>
+    <p>Approach A — The Parenting Playbook</p>
+  </div>
+
+  <!-- ═══ Row 1: Onboarding Flow ═══ -->
+  <div class="row-label">Onboarding</div>
+  <div class="screen-row">
+
+    <!-- ── Screen 1: Welcome ── -->
+    <div class="screen-wrapper">
+      <div class="screen-label">1. Welcome</div>
+      <div class="iphone welcome-screen">
+        <div class="iphone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 16 16"><path d="M1 10h2v4H1zM5 7h2v7H5zM9 4h2v10H9zM13 1h2v13h-2z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M8 3C5.5 3 3.3 4 1.7 5.7l1.4 1.4C4.5 5.7 6.2 5 8 5s3.5.7 4.9 2.1l1.4-1.4C12.7 4 10.5 3 8 3zm0 4c-1.5 0-2.9.6-3.9 1.6L5.5 10c.7-.7 1.6-1 2.5-1s1.8.3 2.5 1l1.4-1.4C10.9 7.6 9.5 7 8 7zm0 4c-.6 0-1.1.2-1.4.6L8 13l1.4-1.4C9.1 11.2 8.6 11 8 11z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M2 5h10a1 1 0 011 1v4a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm12 1.5V10a.5.5 0 00.5-.5v-3a.5.5 0 00-.5-.5v.5z" fill="#2C2825"/><rect x="2" y="6" width="7" height="4" rx="0.5" fill="#2C2825"/></svg>
+            </div>
+          </div>
+
+          <div class="welcome-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+          </div>
+
+          <div class="welcome-content">
+            <div class="welcome-wordmark">winsie</div>
+            <div class="welcome-headline">You're not failing.</div>
+            <p class="welcome-body">You're under-equipped for a job with zero onboarding. Winsie gives you the system: fewer words, more structure, consistent wins.</p>
+          </div>
+
+          <div class="welcome-cta-area">
+            <button class="btn-primary">Set Up Your Family</button>
+            <div class="welcome-signin">Already have an account? <a href="#">Sign in</a></div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Screen 2: Rule Setup ── -->
+    <div class="screen-wrapper">
+      <div class="screen-label">2. Rule Setup</div>
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 16 16"><path d="M1 10h2v4H1zM5 7h2v7H5zM9 4h2v10H9zM13 1h2v13h-2z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M8 3C5.5 3 3.3 4 1.7 5.7l1.4 1.4C4.5 5.7 6.2 5 8 5s3.5.7 4.9 2.1l1.4-1.4C12.7 4 10.5 3 8 3zm0 4c-1.5 0-2.9.6-3.9 1.6L5.5 10c.7-.7 1.6-1 2.5-1s1.8.3 2.5 1l1.4-1.4C10.9 7.6 9.5 7 8 7zm0 4c-.6 0-1.1.2-1.4.6L8 13l1.4-1.4C9.1 11.2 8.6 11 8 11z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M2 5h10a1 1 0 011 1v4a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm12 1.5V10a.5.5 0 00.5-.5v-3a.5.5 0 00-.5-.5v.5z" fill="#2C2825"/><rect x="2" y="6" width="7" height="4" rx="0.5" fill="#2C2825"/></svg>
+            </div>
+          </div>
+
+          <div class="app-content">
+            <div class="setup-progress">
+              <a class="setup-back" href="#">‹</a>
+              <span class="setup-step">Step 2 of 4</span>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+
+            <h1 class="heading-medium" style="margin-bottom: 8px;">Your 3 Non-Negotiables</h1>
+            <p class="setup-subtitle">Pick three. Only three. Everything else becomes coaching, not combat.</p>
+
+            <div class="rule-card active">
+              <div class="rule-card-header">
+                <div class="rule-icon safety">🛡️</div>
+                <div class="rule-info">
+                  <div class="rule-name">Safety</div>
+                  <div class="rule-desc">No hitting or throwing at people</div>
+                </div>
+                <div class="rule-check checked"></div>
+              </div>
+              <div class="consequence-box">
+                <div class="consequence-label">Consequence</div>
+                <div class="consequence-text">Toy is put away for the day</div>
+              </div>
+            </div>
+
+            <div class="rule-card active">
+              <div class="rule-card-header">
+                <div class="rule-icon respect">🏠</div>
+                <div class="rule-info">
+                  <div class="rule-name">Respect</div>
+                  <div class="rule-desc">No destroying property</div>
+                </div>
+                <div class="rule-check checked"></div>
+              </div>
+              <div class="consequence-box">
+                <div class="consequence-label">Consequence</div>
+                <div class="consequence-text">Activity ends, clean up together</div>
+              </div>
+            </div>
+
+            <div class="rule-card">
+              <div class="rule-card-header">
+                <div class="rule-icon routines">🕐</div>
+                <div class="rule-info">
+                  <div class="rule-name">Routines</div>
+                  <div class="rule-desc">Bedtime, leaving the house</div>
+                </div>
+                <div class="rule-check"></div>
+              </div>
+            </div>
+
+            <div style="height: 24px;"></div>
+            <button class="btn-primary">Continue</button>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Screen 3: Daily Dashboard ── -->
+    <div class="screen-wrapper">
+      <div class="screen-label">3. Daily Dashboard<div class="screen-sublabel">Core experience</div></div>
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 16 16"><path d="M1 10h2v4H1zM5 7h2v7H5zM9 4h2v10H9zM13 1h2v13h-2z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M8 3C5.5 3 3.3 4 1.7 5.7l1.4 1.4C4.5 5.7 6.2 5 8 5s3.5.7 4.9 2.1l1.4-1.4C12.7 4 10.5 3 8 3zm0 4c-1.5 0-2.9.6-3.9 1.6L5.5 10c.7-.7 1.6-1 2.5-1s1.8.3 2.5 1l1.4-1.4C10.9 7.6 9.5 7 8 7zm0 4c-.6 0-1.1.2-1.4.6L8 13l1.4-1.4C9.1 11.2 8.6 11 8 11z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M2 5h10a1 1 0 011 1v4a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm12 1.5V10a.5.5 0 00.5-.5v-3a.5.5 0 00-.5-.5v.5z" fill="#2C2825"/><rect x="2" y="6" width="7" height="4" rx="0.5" fill="#2C2825"/></svg>
+            </div>
+          </div>
+
+          <div class="app-content">
+            <div class="dashboard-header">
+              <div class="dashboard-today">Today</div>
+              <svg class="dashboard-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <div class="dashboard-date">Saturday, February 22</div>
+
+            <!-- Sprint banner -->
+            <div class="sprint-banner">
+              <div class="sprint-banner-top">
+                <span class="sprint-day">Day 8 of 14</span>
+                <span class="sprint-name">No Hitting Sprint</span>
+              </div>
+              <div class="sprint-progress"><div class="sprint-progress-fill"></div></div>
+            </div>
+
+            <!-- Special Time -->
+            <div class="special-time-card">
+              <div class="special-time-top">
+                <div class="special-time-title"><span class="heart-icon">♥</span> Special Time</div>
+                <span class="badge badge-sage">10 min</span>
+              </div>
+              <div class="special-time-desc">1:1 time — child leads, no teaching, no phone</div>
+              <button class="special-time-btn">▶ Start Timer</button>
+              <div class="partner-activity">
+                <div class="partner-avatar">S</div>
+                Sarah did 12 min today ✓
+              </div>
+            </div>
+
+            <!-- Quick Scripts -->
+            <div class="section-header">
+              <span class="section-title">Quick Scripts</span>
+              <span class="section-action">See All</span>
+            </div>
+            <div class="scripts-scroll">
+              <div class="script-chip"><span class="script-chip-dot coral"></span>Hitting</div>
+              <div class="script-chip"><span class="script-chip-dot terra"></span>Bedtime Refusal</div>
+              <div class="script-chip"><span class="script-chip-dot sage"></span>Two Choices</div>
+              <div class="script-chip"><span class="script-chip-dot terra"></span>Transition</div>
+            </div>
+
+            <!-- Incident Log -->
+            <div class="section-header">
+              <span class="section-title">Log an Incident</span>
+            </div>
+            <div class="incident-grid">
+              <div class="incident-btn"><span class="incident-icon">✋</span>Hit</div>
+              <div class="incident-btn"><span class="incident-icon">😤</span>Tantrum</div>
+              <div class="incident-btn"><span class="incident-icon">🚫</span>Refusal</div>
+              <div class="incident-btn"><span class="incident-icon">🌙</span>Bedtime</div>
+            </div>
+            <div class="incident-summary">3 incidents today <span class="down">(↓2 from yesterday)</span></div>
+
+            <!-- Today's Wins -->
+            <div class="section-header">
+              <span class="section-title">Today's Wins</span>
+              <span class="section-action">+ Catch a Win</span>
+            </div>
+            <div class="card" style="padding: 4px 14px;">
+              <div class="win-item">
+                <div class="win-check">★</div>
+                <div>
+                  <div class="win-text">Put shoes on the first time asked</div>
+                  <div class="win-meta">Logged by Sarah · 8:30 AM</div>
+                </div>
+              </div>
+            </div>
+            <div style="height: 20px;"></div>
+          </div>
+
+          <!-- Tab Bar -->
+          <div class="tab-bar">
+            <div class="tab-item active">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+              Today
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+              Scripts
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+              Routines
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              Sprint
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+              Retro
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Row 2: Core Features ═══ -->
+  <div class="row-label">Core Features</div>
+  <div class="screen-row">
+
+    <!-- ── Screen 4: Script Detail ── -->
+    <div class="screen-wrapper">
+      <div class="screen-label">4. Script Detail</div>
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 16 16"><path d="M1 10h2v4H1zM5 7h2v7H5zM9 4h2v10H9zM13 1h2v13h-2z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M8 3C5.5 3 3.3 4 1.7 5.7l1.4 1.4C4.5 5.7 6.2 5 8 5s3.5.7 4.9 2.1l1.4-1.4C12.7 4 10.5 3 8 3zm0 4c-1.5 0-2.9.6-3.9 1.6L5.5 10c.7-.7 1.6-1 2.5-1s1.8.3 2.5 1l1.4-1.4C10.9 7.6 9.5 7 8 7zm0 4c-.6 0-1.1.2-1.4.6L8 13l1.4-1.4C9.1 11.2 8.6 11 8 11z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M2 5h10a1 1 0 011 1v4a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm12 1.5V10a.5.5 0 00.5-.5v-3a.5.5 0 00-.5-.5v.5z" fill="#2C2825"/><rect x="2" y="6" width="7" height="4" rx="0.5" fill="#2C2825"/></svg>
+            </div>
+          </div>
+
+          <div class="app-content">
+            <a class="script-back" href="#">‹ Scripts</a>
+            <span class="badge badge-coral">Hitting</span>
+            <h1 class="script-situation">Your child hit someone</h1>
+            <div class="script-context">
+              <strong>Normal at this age.</strong> Big feelings + poor impulse control. Don't try to reason while they're dysregulated.
+            </div>
+
+            <div class="script-steps">
+              <div class="script-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <div class="step-action">Block / hold hands gently</div>
+                </div>
+              </div>
+              <div class="script-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <div class="step-action">Say:</div>
+                  <span class="step-words">"I won't let you hit."</span>
+                </div>
+              </div>
+              <div class="script-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <div class="step-action">Acknowledge + redirect:</div>
+                  <span class="step-words">"You're mad. It's okay to be mad. Not okay to hit."</span>
+                </div>
+              </div>
+              <div class="script-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                  <div class="step-action">Move to calm spot</div>
+                </div>
+              </div>
+              <div class="script-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                  <div class="step-action">Reset when calm — reconnect</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="script-tip">
+              <span class="tip-icon">💡</span>
+              <span class="tip-text">If you're saying more than ~10 words, you're probably negotiating.</span>
+            </div>
+
+            <div class="consequence-banner">
+              <div class="consequence-banner-label">Agreed Consequence</div>
+              <div class="consequence-banner-text">Toy is put away for the day</div>
+            </div>
+
+            <div class="script-actions">
+              <button class="btn-primary" style="font-size: 14px; padding: 13px 16px;">Log Incident</button>
+              <button class="btn-outline" style="font-size: 14px; padding: 13px 16px;">Share</button>
+            </div>
+          </div>
+
+          <!-- Tab Bar -->
+          <div class="tab-bar">
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+              Today
+            </div>
+            <div class="tab-item active">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+              Scripts
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+              Routines
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              Sprint
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+              Retro
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Screen 5: Routine Chart ── -->
+    <div class="screen-wrapper">
+      <div class="screen-label">5. Bedtime Routine</div>
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="status-time">7:48</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 16 16"><path d="M1 10h2v4H1zM5 7h2v7H5zM9 4h2v10H9zM13 1h2v13h-2z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M8 3C5.5 3 3.3 4 1.7 5.7l1.4 1.4C4.5 5.7 6.2 5 8 5s3.5.7 4.9 2.1l1.4-1.4C12.7 4 10.5 3 8 3zm0 4c-1.5 0-2.9.6-3.9 1.6L5.5 10c.7-.7 1.6-1 2.5-1s1.8.3 2.5 1l1.4-1.4C10.9 7.6 9.5 7 8 7zm0 4c-.6 0-1.1.2-1.4.6L8 13l1.4-1.4C9.1 11.2 8.6 11 8 11z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M2 5h10a1 1 0 011 1v4a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm12 1.5V10a.5.5 0 00.5-.5v-3a.5.5 0 00-.5-.5v.5z" fill="#2C2825"/><rect x="2" y="6" width="7" height="4" rx="0.5" fill="#2C2825"/></svg>
+            </div>
+          </div>
+
+          <div class="app-content">
+            <a class="script-back" href="#">‹ Routines</a>
+            <h1 class="heading-medium" style="margin-bottom: 10px;">Bedtime Routine</h1>
+
+            <div class="routine-target">
+              <span class="routine-target-icon">🎯</span>
+              <span class="routine-target-text">Lights out by 8:15 PM</span>
+            </div>
+
+            <div class="routine-list">
+              <div class="routine-item done">
+                <div class="routine-item-check"></div>
+                <span class="routine-item-icon">🛁</span>
+                <div class="routine-item-info">
+                  <div class="routine-item-name">Bath</div>
+                  <div class="routine-item-detail">Done at 7:20</div>
+                </div>
+              </div>
+              <div class="routine-item done">
+                <div class="routine-item-check"></div>
+                <span class="routine-item-icon">🦷</span>
+                <div class="routine-item-info">
+                  <div class="routine-item-name">Brush teeth</div>
+                  <div class="routine-item-detail">Done at 7:32</div>
+                </div>
+              </div>
+              <div class="routine-item done">
+                <div class="routine-item-check"></div>
+                <span class="routine-item-icon">👕</span>
+                <div class="routine-item-info">
+                  <div class="routine-item-name">Pajamas</div>
+                  <div class="routine-item-detail">Done at 7:38</div>
+                </div>
+              </div>
+              <div class="routine-item current">
+                <div class="routine-item-check"></div>
+                <span class="routine-item-icon">📖</span>
+                <div class="routine-item-info">
+                  <div class="routine-item-name">Story time</div>
+                  <div class="routine-item-detail">2 books max</div>
+                </div>
+              </div>
+              <div class="routine-item pending">
+                <div class="routine-item-check"></div>
+                <span class="routine-item-icon">💤</span>
+                <div class="routine-item-info">
+                  <div class="routine-item-name">Lights out</div>
+                  <div class="routine-item-detail">Target: 8:15 PM</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- First / Then -->
+            <div class="first-then-card">
+              <div style="flex: 1;">
+                <div class="ft-label">First</div>
+                <div class="ft-text">Brush teeth</div>
+              </div>
+              <span class="ft-arrow">→</span>
+              <div style="flex: 1;">
+                <div class="ft-label">Then</div>
+                <div class="ft-text">Story time</div>
+              </div>
+            </div>
+
+            <!-- Week progress -->
+            <div class="section-header">
+              <span class="section-title">This Week</span>
+              <span class="section-action">4 of 5 on target</span>
+            </div>
+            <div class="routine-dots" style="margin-bottom: 18px;">
+              <div class="routine-dot hit" title="Mon"></div>
+              <div class="routine-dot hit" title="Tue"></div>
+              <div class="routine-dot miss" title="Wed"></div>
+              <div class="routine-dot hit" title="Thu"></div>
+              <div class="routine-dot hit" title="Fri"></div>
+              <div class="routine-dot" style="background: var(--border);" title="Sat"></div>
+              <div class="routine-dot" style="background: var(--border);" title="Sun"></div>
+            </div>
+
+            <button class="btn-secondary">🖨 Print Chart for Fridge</button>
+          </div>
+
+          <!-- Tab Bar -->
+          <div class="tab-bar">
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+              Today
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+              Scripts
+            </div>
+            <div class="tab-item active">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+              Routines
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              Sprint
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+              Retro
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Screen 6: Weekly Retro ── -->
+    <div class="screen-wrapper">
+      <div class="screen-label">6. Weekly Retro</div>
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="status-time">8:30</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 16 16"><path d="M1 10h2v4H1zM5 7h2v7H5zM9 4h2v10H9zM13 1h2v13h-2z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M8 3C5.5 3 3.3 4 1.7 5.7l1.4 1.4C4.5 5.7 6.2 5 8 5s3.5.7 4.9 2.1l1.4-1.4C12.7 4 10.5 3 8 3zm0 4c-1.5 0-2.9.6-3.9 1.6L5.5 10c.7-.7 1.6-1 2.5-1s1.8.3 2.5 1l1.4-1.4C10.9 7.6 9.5 7 8 7zm0 4c-.6 0-1.1.2-1.4.6L8 13l1.4-1.4C9.1 11.2 8.6 11 8 11z" fill="#2C2825"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M2 5h10a1 1 0 011 1v4a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm12 1.5V10a.5.5 0 00.5-.5v-3a.5.5 0 00-.5-.5v.5z" fill="#2C2825"/><rect x="2" y="6" width="7" height="4" rx="0.5" fill="#2C2825"/></svg>
+            </div>
+          </div>
+
+          <div class="app-content">
+            <h1 class="heading-medium retro-header">Week 2 Retro</h1>
+            <div class="retro-date-range">Feb 10 – Feb 16, 2026</div>
+
+            <!-- What's Breaking -->
+            <div class="retro-section">
+              <div class="retro-section-title">What's Breaking?</div>
+              <div class="breaking-card">
+                <div class="breaking-left">
+                  <span class="breaking-icon">🌙</span>
+                  <div>
+                    <div class="breaking-name">Bedtime</div>
+                    <div class="breaking-count">5 incidents this week</div>
+                  </div>
+                </div>
+                <span class="breaking-trend trend-up">↑1</span>
+              </div>
+              <div class="breaking-card">
+                <div class="breaking-left">
+                  <span class="breaking-icon">✋</span>
+                  <div>
+                    <div class="breaking-name">Hitting</div>
+                    <div class="breaking-count">3 incidents this week</div>
+                  </div>
+                </div>
+                <span class="breaking-trend trend-down">↓4</span>
+              </div>
+            </div>
+
+            <!-- Mini trend chart -->
+            <div class="retro-section">
+              <div class="retro-section-title">7-Day Trend</div>
+              <div class="mini-chart">
+                <div class="chart-bar-group">
+                  <div class="chart-bar coral-bar" style="height: 30px;"></div>
+                  <div class="chart-bar sage-bar" style="height: 18px;"></div>
+                  <span class="chart-label">M</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bar coral-bar" style="height: 20px;"></div>
+                  <div class="chart-bar sage-bar" style="height: 12px;"></div>
+                  <span class="chart-label">T</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bar coral-bar" style="height: 40px;"></div>
+                  <div class="chart-bar sage-bar" style="height: 24px;"></div>
+                  <span class="chart-label">W</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bar coral-bar" style="height: 15px;"></div>
+                  <div class="chart-bar sage-bar" style="height: 6px;"></div>
+                  <span class="chart-label">T</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bar coral-bar" style="height: 10px;"></div>
+                  <div class="chart-bar sage-bar" style="height: 6px;"></div>
+                  <span class="chart-label">F</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bar coral-bar" style="height: 20px;"></div>
+                  <div class="chart-bar sage-bar" style="height: 10px;"></div>
+                  <span class="chart-label">S</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bar coral-bar" style="height: 8px;"></div>
+                  <div class="chart-bar sage-bar" style="height: 4px;"></div>
+                  <span class="chart-label">S</span>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:var(--coral);opacity:.7;"></div>Bedtime</div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--sage);opacity:.7;"></div>Hitting</div>
+              </div>
+            </div>
+
+            <!-- Triggers -->
+            <div class="retro-section">
+              <div class="retro-section-title">Triggers Identified</div>
+              <div class="trigger-pills">
+                <span class="trigger-pill">Transitions</span>
+                <span class="trigger-pill">Hunger before dinner</span>
+                <span class="trigger-pill">Screen time cutoff</span>
+              </div>
+            </div>
+
+            <!-- Experiment -->
+            <div class="retro-section">
+              <div class="retro-section-title">This Week's Experiment</div>
+              <div class="experiment-card">
+                <div class="experiment-card-label">Try This</div>
+                <div class="experiment-card-text">Protein snack 30 min before dinner to reduce hunger-triggered tantrums</div>
+              </div>
+            </div>
+
+            <!-- Definition of Done -->
+            <div class="retro-section">
+              <div class="retro-section-title">Definition of Done</div>
+              <div class="dod-card">
+                <div class="dod-card-label">Success Looks Like</div>
+                <div class="dod-card-text">Bedtime lights out by 8:15, 5 of 7 nights</div>
+              </div>
+            </div>
+
+            <!-- Both reviewed -->
+            <div class="retro-reviewed">
+              <div class="reviewed-avatars">
+                <div class="reviewed-avatar a1">A</div>
+                <div class="reviewed-avatar a2">S</div>
+              </div>
+              <span class="reviewed-text">Both reviewed ✓</span>
+            </div>
+
+            <button class="btn-primary">Save & Start Week 3</button>
+            <div style="height: 20px;"></div>
+          </div>
+
+          <!-- Tab Bar -->
+          <div class="tab-bar">
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+              Today
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+              Scripts
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+              Routines
+            </div>
+            <div class="tab-item">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              Sprint
+            </div>
+            <div class="tab-item active">
+              <div class="tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+              Retro
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
